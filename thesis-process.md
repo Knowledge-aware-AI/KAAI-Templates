@@ -38,6 +38,10 @@ Generating content is cheap in times of GenAI, but quantity is often counter to 
 
 The time allotted for theses is limited for good reasons - both fairness to other students, and for your own protection. If there are good reasons for an extension, we generally support this. However, you should notice such situations early, and act then. If you notice 1 week before the submission deadline that HPC outages 3 months ago set you back, this indicates poor planning, and likely will only lead to major stress (whether the extension is granted or not, etc.).
 
+## Thesis length and template
+
+In the light of the transformative impact of GenAI on content production, since 12/2026 we have drastically changed our thesis guidelines. Your thesis should contain no more than 8 pages content in ACL Latex style, plus up to 30 pages for references and appendixes. This is a reaction to a substantial shift in research, where content production becomes significantly easier, and the hard part becomes to prioritize, select, and present content. A template is available in the "theses" folder.
+
 ## Thesis defenses
 
 Defenses consist of a 20-minute presentation followed by up to 30 minutes of questions and answers. In the age of generative AI, we take the Q&A part particularly seriously. Expect us to open the thesis at random pages and ask you to explain concepts from it.
