@@ -1,0 +1,32 @@
+\begin{abstract}
+Language models can answer factual questions, but an answer can change when a question is reworded. This example thesis describes a protocol for comparing facts extracted from a model with its responses to independently written questions. The protocol measures consistency, factual support, and abstention separately so that each outcome remains interpretable.
+\end{abstract}
+
+\section{Introduction}
+Language models are often evaluated by asking questions with known answers. Another approach extracts a set of factual statements from the model and studies that set as a knowledge base \citep{petroni2019language}. Such a representation makes it possible to inspect many answers together and decide which claims merit closer examination.
+
+This thesis asks whether facts elicited in one setting predict responses in another. The distinction matters because a model can answer a familiar wording consistently and still fail on a straightforward paraphrase.
+
+\section{Method}
+We represent each fact as a subject, predicate, and object. For each subject, we elicit triples from the source model, then evaluate its answers to questions written independently of the elicitation prompt. We fix the model version and decoding settings for each comparison.
+
+\begin{table}[t]
+  \centering
+  \begin{tabular}{@{}lp{0.58\columnwidth}@{}}
+    \toprule
+    Measure & What it captures \\
+    \midrule
+    Consistency & Agreement across question wordings \\
+    Support & Agreement with a reference source \\
+    Abstention & An explicit indication of uncertainty \\
+    \bottomrule
+  \end{tabular}
+  \caption{Measures used to compare extracted facts and model responses.}
+  \label{tab:measures}
+\end{table}
+
+\section{Evaluation}
+The evaluation reports the measures in Table~\ref{tab:measures} for each relation and across the full sample. A separate error analysis inspects ambiguous subjects, time-sensitive facts, and questions whose wording admits more than one answer.
+
+\section{Discussion}
+The design distinguishes stable answers from answers supported by a reference. A stable incorrect response is informative about a model's behavior, while a correct answer given for only one wording provides weaker evidence of a stable factual belief.

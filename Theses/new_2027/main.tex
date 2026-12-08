@@ -1,0 +1,50 @@
+% KAAI thesis template based on the official ACL LaTeX style.
+\documentclass[11pt,a4paper]{article}
+\usepackage[preprint]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman,english]{babel}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{pdfpages}
+
+% Edit these fields for your thesis.
+\newcommand{\ThesisTitle}{Tracing Factual Knowledge in Language Models}
+\newcommand{\StudentName}{Alex Muster}
+\newcommand{\MatriculationNumber}{1234567}
+\newcommand{\ThesisType}{Master's Thesis}
+\newcommand{\DegreeProgram}{Computer Science}
+\newcommand{\Supervisor}{Dr. Sam Example}
+\newcommand{\FirstExaminer}{Prof. Dr. Simon Razniewski}
+\newcommand{\SecondExaminer}{Prof. Dr. Taylor Example}
+\newcommand{\SubmissionDate}{15 January 2027}
+
+\title{\ThesisTitle}
+\author{\StudentName \\
+  Matriculation number: \MatriculationNumber \\[3pt]
+  \ThesisType{} in \DegreeProgram{} \\
+  Chair of Knowledge-aware Artificial Intelligence \\
+  Faculty of Computer Science, TU Dresden \\[3pt]
+  Supervisor: \Supervisor \\
+  Examiners: \FirstExaminer{} and \SecondExaminer \\
+  Submitted on \SubmissionDate}
+\setlength{\titlebox}{6.3cm}
+\hypersetup{pdftitle={\ThesisTitle},pdfauthor={\StudentName}}
+
+\begin{document}
+\maketitle
+
+\input{parts/example}
+
+\bibliography{references}
+
+\appendix
+% Add technical appendices here. They keep the ACL two-column layout.
+\input{parts/appendices}
+
+% The declaration comes last and starts on a page of its own.
+\onecolumn
+\input{parts/declaration}
+\end{document}
