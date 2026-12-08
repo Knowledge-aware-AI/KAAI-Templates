@@ -61,7 +61,7 @@ Scheduling the intermediate presentation is your responsibility. A good practice
 
 Depending on the project, we can to provide:
 
-1. A GitHub repository in [Knowledge-aware-AI](https://github.com/Knowledge-aware-AI)
+1. A GitHub repository in [Knowledge-aware-AI-theses]([https://github.com/Knowledge-aware-AI](https://github.com/Knowledge-aware-AI-theses))
 2. HPC access
 3. A key for the ScaDS LLM inference server
 4. A Slack account for communication
