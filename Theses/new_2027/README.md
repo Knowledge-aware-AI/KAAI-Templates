@@ -15,8 +15,6 @@ Appendix A.
 
 For a signed scan, save the PDF as `signed-declaration.pdf` next to `main.tex`.
 The template then includes the scan in place of the unsigned declaration.
-Consult the [Faculty of Computer Science examination office](https://tu-dresden.de/ing/informatik/studium/examination-office/faqs)
-for the signature and PDF format required for your degree program.
 
 The template uses `acl.sty` and `acl_natbib.bst` from the official
 [ACL LaTeX style files](https://github.com/acl-org/acl-style-files/tree/d5adc823ff0f80f98c80405ca0ab66c68e684409).
