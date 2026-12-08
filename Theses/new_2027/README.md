@@ -1,14 +1,14 @@
 # KAAI thesis template
 
-Edit the thesis details at the top of `main.tex`. Replace the sample text in
-`parts/example.tex` with your own sections and add references to `references.bib`.
+Edit the thesis details at the top of `main.tex` and replace its sample text
+with your own sections. Add references to `references.bib`.
 The title block includes the matriculation number and the names of the supervisor
 and examiners.
 
 Compile `main.tex` in Overleaf or run `latexmk -pdf main.tex` locally.
 
-Add technical appendices as sections in `parts/appendices.tex`. They follow the
-references and use the thesis's two-column layout. The
+Add technical appendices as sections after `\appendix` in `main.tex`. They
+follow the references and use the thesis's two-column layout. The
 Selbstständigkeitserklärung comes last, on its own full-width page. If you have no
 technical appendices, remove the sample section and the declaration will be
 Appendix A.

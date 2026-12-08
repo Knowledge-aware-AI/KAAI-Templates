@@ -36,15 +36,85 @@
 \begin{document}
 \maketitle
 
-\input{parts/example}
+\begin{abstract}
+Language models can answer factual questions, but an answer can change when a question is reworded. This example thesis describes a protocol for comparing facts extracted from a model with its responses to independently written questions. The protocol measures consistency, factual support, and abstention separately so that each outcome remains interpretable.
+\end{abstract}
+
+\section{Introduction}
+Language models are often evaluated by asking questions with known answers. Another approach extracts a set of factual statements from the model and studies that set as a knowledge base \citep{petroni2019language}. Such a representation makes it possible to inspect many answers together and decide which claims merit closer examination.
+
+This thesis asks whether facts elicited in one setting predict responses in another. The distinction matters because a model can answer a familiar wording consistently and still fail on a straightforward paraphrase.
+
+\section{Method}
+We represent each fact as a subject, predicate, and object. For each subject, we elicit triples from the source model, then evaluate its answers to questions written independently of the elicitation prompt. We fix the model version and decoding settings for each comparison.
+
+\begin{table}[t]
+  \centering
+  \begin{tabular}{@{}lp{0.58\columnwidth}@{}}
+    \toprule
+    Measure & What it captures \\
+    \midrule
+    Consistency & Agreement across question wordings \\
+    Support & Agreement with a reference source \\
+    Abstention & An explicit indication of uncertainty \\
+    \bottomrule
+  \end{tabular}
+  \caption{Measures used to compare extracted facts and model responses.}
+  \label{tab:measures}
+\end{table}
+
+\section{Evaluation}
+The evaluation reports the measures in Table~\ref{tab:measures} for each relation and across the full sample. A separate error analysis inspects ambiguous subjects, time-sensitive facts, and questions whose wording admits more than one answer.
+
+\section{Discussion}
+The design distinguishes stable answers from answers supported by a reference. A stable incorrect response is informative about a model's behavior, while a correct answer given for only one wording provides weaker evidence of a stable factual belief.
 
 \bibliography{references}
 
 \appendix
 % Add technical appendices here. They keep the ACL two-column layout.
-\input{parts/appendices}
+% Add each technical appendix with \section{...}.
+\section{Example Evaluation Items}
+\label{app:evaluation-items}
+
+Both questions target the same fact, with \textit{Warsaw} as the expected answer.
+\begin{enumerate}
+  \item In which city was Marie Curie born?
+  \item What was Marie Curie's birthplace?
+\end{enumerate}
 
 % The declaration comes last and starts on a page of its own.
 \onecolumn
-\input{parts/declaration}
+% For submission, place the signed scan at signed-declaration.pdf.
+% Without the scan, the template renders the unsigned declaration below.
+\IfFileExists{signed-declaration.pdf}{%
+  \edef\DeclarationPage{\number\value{page}}%
+  \includepdf[pages=-,pagecommand={%
+    \thispagestyle{empty}%
+    \ifnum\value{page}=\DeclarationPage\relax
+      \refstepcounter{section}%
+      \pdfbookmark[1]{\thesection\space Selbstständigkeitserklärung}{signed-declaration}%
+    \fi
+  }]{signed-declaration.pdf}%
+}{%
+  \begin{otherlanguage}{ngerman}
+  \section{Selbstständigkeitserklärung}
+
+  Hiermit versichere ich, dass ich die vorliegende Arbeit mit dem Titel
+  \emph{\ThesisTitle} selbstständig verfasst und nur die angegebenen
+  Quellen und Hilfsmittel verwendet habe. Alle aus anderen Quellen
+  übernommenen Inhalte habe ich als solche gekennzeichnet.
+
+  \vspace{2cm}
+  \noindent
+  \begin{minipage}[t]{0.41\linewidth}
+    \rule{\linewidth}{0.4pt}\\
+    Ort, Datum
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.45\linewidth}
+    \rule{\linewidth}{0.4pt}\\
+    Unterschrift (\StudentName)
+  \end{minipage}
+  \end{otherlanguage}
+}
 \end{document}
